@@ -139,7 +139,7 @@
         <label><span id="memePickerLabel">เลือกรูป/มีมตอนแสดงผล (ไม่บังคับ)</span></label>
         <div class="meme-grid" id="memeOptList"></div>
       </div>
-      <button type="button" class="btn-random" id="randomBtn" style="display:none" onclick="randomizePicks()">🎲 สุ่มให้หน่อย</button>
+      <button type="button" class="btn-random" id="randomBtn" style="display:none" onclick="randomizePicks()">🎲 สุ่มมีมให้หน่อย</button>
       <div class="status error" id="formStatus"></div>
       <button class="btn" id="submitBtn" onclick="submitDonation()">ยืนยัน ✓</button>
       <button class="btn-ghost" onclick="goTo(1)">← กลับ</button>
@@ -260,7 +260,7 @@
 
       soundPicker.style.display = (eligible && soundOptions.length) ? 'flex' : 'none';
       memePicker.style.display = (eligible && memeOptions.length) ? 'flex' : 'none';
-      randomBtn.style.display = (eligible && (soundOptions.length || memeOptions.length)) ? 'block' : 'none';
+      randomBtn.style.display = (eligible && memeOptions.length) ? 'block' : 'none';
 
       if(eligible){
         renderSoundOptions();
@@ -294,14 +294,11 @@
     function selectSound(id){ selectedSoundId = id; renderSoundOptions(); }
     function selectMeme(id){ selectedMemeId = id; renderMemeOptions(); }
 
+    // สุ่มเฉพาะมีม — เสียงคงตามที่คนดูเลือกเอง
     function randomizePicks(){
-      if(soundOptions.length){
-        selectedSoundId = soundOptions[Math.floor(Math.random()*soundOptions.length)].id;
-      }
       if(memeOptions.length){
         selectedMemeId = memeOptions[Math.floor(Math.random()*memeOptions.length)].id;
       }
-      renderSoundOptions();
       renderMemeOptions();
     }
 
